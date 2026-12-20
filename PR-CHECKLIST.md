@@ -2,6 +2,8 @@
 
 Read the canonical repository's current [AGENTS.md](https://github.com/DenisSergeevitch/whales2human/blob/main/AGENTS.md) and its autoresearch skill before using this checklist. Those are the project rules; this file records our submission workflow. Do **not** base a research branch on this branch or include this file in an upstream PR.
 
+Use the canonical [pull request template](https://github.com/DenisSergeevitch/whales2human/blob/main/.github/pull_request_template.md) for the actual PR body. State one claim or correction, the track ID and parent, accountable owner and collaborators, the agent or model and its independent check, the requested decision, and one sentence that the evidence supports. Link the plan and note exploratory changes after seeing outcomes; mark template items that do not apply rather than inventing evidence.
+
 1. Fetch DenisSergeevitch/whales2human main, check relevant PRs for overlapping work, and branch from upstream main. For an existing PR, keep its existing branch and number, preserve the original plan commits, and update it by fast-forward.
 2. Before evaluating outcomes, commit the question, measurable prediction, eligible inputs, independent unit, comparison and failure condition. If outcomes are already known, label the work exploratory. Separate the caller's signal from previous activity, the recipient's action and simple timing alternatives.
 3. Include a small replay, precise input revisions and SHA-256 checksums, expected outputs, independent verification, null and failed results. Do not copy raw data, recordings, private contact details or credentials. Verify new commit author and committer use the GitHub noreply address; publicly attribute the work to @Grisha-Pochuev and credit the original researchers.
