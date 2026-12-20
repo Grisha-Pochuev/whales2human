@@ -1,0 +1,128 @@
+name: Dot reviewed branch import
+on:
+  issues:
+    types: [opened]
+permissions: {}
+jobs:
+  import:
+    if: github.repository == 'Grisha-Pochuev/whales2human' && github.event.sender.id == 291064126 && github.event.issue.user.id == 291064126 && github.event.issue.title == 'dot-branch-import-v1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+    env:
+      DOT_REPO_TOKEN: ${{ github.token }}
+    steps:
+      - name: Verify and push exact reviewed commits to a research branch
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          import tempfile
+          from pathlib import Path
+
+          OWNER = 291064126
+          REPO = "Grisha-Pochuev/whales2human"
+          UPSTREAM = "https://github.com/DenisSergeevitch/whales2human.git"
+          DEST = "https://github.com/" + REPO + ".git"
+          MAIL = re.compile(r"(?:291064126\+)?Grisha-Pochuev@users\.noreply\.github\.com", re.I)
+          digest = re.compile(r"[0-9a-f]{40}")
+
+          def require(ok, msg):
+              if not ok:
+                  raise SystemExit(msg)
+
+          e = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+          i = e["issue"]
+          require(os.environ.get("GITHUB_EVENT_NAME") == "issues"
+                  and e["action"] == "opened"
+                  and e["repository"]["full_name"].lower() == REPO.lower()
+                  and e["repository"]["owner"]["id"] == OWNER
+                  and e["sender"]["id"] == i["user"]["id"] == OWNER
+                  and i["title"] == "dot-branch-import-v1", "Not an authorized import event")
+          require(isinstance(i["body"], str) and len(i["body"]) <= 62500, "Invalid request size")
+          payload = json.loads(i["body"])
+          require(set(payload) == {"branch", "base", "head", "sha256", "bundle"}, "Invalid request fields")
+          branch, base, head = (payload[k] for k in ("branch", "base", "head"))
+          require(re.fullmatch(r"research/dot-[a-z0-9](?:[a-z0-9-]{0,47}[a-z0-9])?", branch), "Invalid research branch")
+          require(digest.fullmatch(base) and digest.fullmatch(head) and base != head, "Invalid commit IDs")
+          package = base64.b64decode(payload["bundle"], validate=True)
+          require(0 < len(package) <= 46000 and hashlib.sha256(package).hexdigest() == payload["sha256"],
+                  "Bundle integrity check failed")
+          ref = "refs/heads/" + branch
+          token = os.environ.pop("DOT_REPO_TOKEN")
+          env = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL="/dev/null",
+                     GIT_TERMINAL_PROMPT="0", GIT_NO_REPLACE_OBJECTS="1")
+          for k in ("GIT_TRACE", "GIT_TRACE_CURL", "GIT_CURL_VERBOSE", "GIT_TRACE_PACKET"):
+              env.pop(k, None)
+          with tempfile.TemporaryDirectory(prefix="dot-import-") as tmp:
+              bundle = Path(tmp) / "reviewed.bundle"
+              bundle.write_bytes(package)
+              def git(*args, auth=False, check=True):
+                  extra = {}
+                  if auth:
+                      header = base64.b64encode(("x-access-token:" + token).encode()).decode()
+                      extra = {"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "http.https://github.com/.extraheader",
+                               "GIT_CONFIG_VALUE_0": "AUTHORIZATION: basic " + header}
+                  p = subprocess.run(["git", "-c", "core.hooksPath=/dev/null",
+                                      "-c", "protocol.ext.allow=never", *args],
+                                     cwd=tmp, env=env | extra, stdout=subprocess.PIPE,
+                                     stderr=subprocess.PIPE, timeout=90)
+                  if check and p.returncode:
+                      raise SystemExit("Git step failed: " + args[0])
+                  return p
+              git("init", "--bare", ".")
+              git("fetch", "--no-tags", UPSTREAM, "refs/heads/main:refs/heads/pinned-upstream")
+              anchor = "refs/heads/pinned-upstream"
+              require(git("merge-base", "--is-ancestor", base, anchor, check=False).returncode == 0,
+                      "Base is not in canonical upstream main")
+              git("bundle", "verify", str(bundle))
+              require(git("bundle", "list-heads", str(bundle)).stdout.decode().splitlines() == [head + " " + ref],
+                      "Bundle contains unexpected heads")
+              git("fetch", "--no-tags", str(bundle), ref)
+              require(git("rev-parse", "FETCH_HEAD").stdout.decode().strip() == head, "Wrong imported head")
+              require(git("merge-base", "--is-ancestor", base, head, check=False).returncode == 0,
+                      "Branch does not contain the verified base")
+              new = git("rev-list", head, "--not", anchor).stdout.decode().splitlines()
+              require(1 <= len(new) <= 40, "Unexpected number of new commits")
+              def inspect_paths(left, right, require_change=False):
+                  raw = git("diff-tree", "-r", "--raw", "--no-renames", "-z", left, right).stdout.split(b"\0")
+                  size = (len(raw)-1)//2
+                  require(raw[-1] == b"" and len(raw) == 2*size+1
+                          and int(require_change) <= size <= 80, "Unexpected change set")
+                  for meta, path in zip(raw[0:-1:2], raw[1:-1:2]):
+                      parts = path.decode("utf-8", "strict").casefold().split("/")
+                      require(all(p and not p.startswith(".") for p in parts), "Hidden paths may not be changed")
+                      require(meta.split()[1] in (b"000000", b"100644"), "Non-regular file change")
+              new_set = set(new)
+              for oid in new:
+                  ae, ce = git("show", "-s", "--format=%ae%n%ce", oid).stdout.decode().splitlines()
+                  require(MAIL.fullmatch(ae) and MAIL.fullmatch(ce), "Commit contains an unapproved email")
+                  parents = git("show", "-s", "--format=%P", oid).stdout.decode().split()
+                  require(1 <= len(parents) <= 2, "Unexpected parent graph")
+                  trusted_parent = next((x for x in parents if x not in new_set), parents[0])
+                  require(trusted_parent in new_set or git("merge-base", "--is-ancestor", trusted_parent,
+                          anchor, check=False).returncode == 0, "Untrusted parent")
+                  # If a merge incorporated canonical upstream, its trusted parent is the baseline.
+                  # This also checks documents that were subsequently deleted by another commit.
+                  inspect_paths(trusted_parent, oid)
+              inspect_paths(base, head, require_change=True)
+              git("diff", "--check", base, head)
+              current = git("ls-remote", "--refs", DEST, ref, auth=True).stdout.decode().split()
+              if current:
+                  require(len(current) == 2 and current[1] == ref and digest.fullmatch(current[0]),
+                          "Unexpected remote ref")
+                  if current[0] != head:
+                      git("fetch", "--no-tags", DEST, ref, auth=True)
+                      require(git("merge-base", "--is-ancestor", current[0], head,
+                                  check=False).returncode == 0, "Refusing non-fast-forward update")
+              git("push", DEST, head + ":" + ref, auth=True)
+              require(git("ls-remote", "--refs", DEST, ref, auth=True).stdout.decode().split()
+                      == [head, ref], "Destination did not verify")
+              print("Verified " + ref + " " + head)
+          PY
