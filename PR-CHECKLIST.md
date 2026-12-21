@@ -19,3 +19,9 @@ Use the canonical [pull request template](https://github.com/DenisSergeevitch/wh
 - After updating the same topic branch, verify the exact PR head and GitHub's conflict status. Do not start a resync loop simply because main moved. Scientific verification, mergeability and an actual merge are different states.
 
 Examples: [#223](https://github.com/DenisSergeevitch/whales2human/pull/223) preserves the failed Pacific transfer in the finding while moving only the dated review. [#323](https://github.com/DenisSergeevitch/whales2human/pull/323) preserves earlier reviews and the "One more mark" replay alongside new evidence. Meeting the checklist helps review; it does not guarantee acceptance.
+
+### Three-base replay: insert records, don't replace ledgers
+
+The [#544 preparation](https://github.com/DenisSergeevitch/whales2human/pull/544) tested the same contribution across three actual upstream base pairs. A plain textual merge conflicted in four shared files: `LOG.md`, `SOURCES.md`, `DISCOVERY_REVIEWS.md` and `experiments/README.md`. Taking the fresh upstream files first and inserting only the contribution's records once preserved every upstream line. A second application produced no changes.
+
+If main advances after numbering, keep both histories and preserve any later scientific or reviewer edits; stop for a manual comparison if an existing entry differs. Before asking for review, compare the numbered PR's diff to fresh main, verify zero unintended deletions, and confirm the scientific files are byte-identical to the replayed package. This is a tested conflict recovery method, not maintainer acceptance or a guarantee against future changes.
