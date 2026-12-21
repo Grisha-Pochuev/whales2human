@@ -12,3 +12,7 @@ Both were returned for changes. Record a later acceptance or merge only when Git
 ## 2026-12-21: follow-up review on #223
 
 Denis confirmed that the dated review was correctly moved, the README still contained the substantive finding, and his reproduced science had not changed. The new blocker was documentation conflicts after upstream main advanced. He asked for both sets of records and replay sections to survive, and for the retired-test link to sit in the existing table instead of after its footer. We refreshed the branch against upstream and checked that none of the four shared files removed an upstream line. This second update does not imply acceptance.
+
+## 2026-12-21: follow-up review on #323
+
+[Denis reproduced the science](https://github.com/DenisSergeevitch/whales2human/pull/323#pullrequestreview-6433663309); only conflicts in the three shared documents remained. We took current upstream verbatim in all three, appended our entry once, and verified the analysis and report were byte-identical to the reviewed revision. [The follow-up](https://github.com/DenisSergeevitch/whales2human/pull/323#issuecomment-7898384003) records that check. GitHub reported mergeable after the fix; no merge was claimed.

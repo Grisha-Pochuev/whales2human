@@ -12,4 +12,10 @@ Use the canonical [pull request template](https://github.com/DenisSergeevitch/wh
    When main advances during review, fetch it again and verify the three-dot diff does not remove other contributors' entries. In `theories/failed/README.md`, add a retired test as a row in the existing table, not a note below the footer.
 6. Push just the topic branch to the personal fork. Open or update the one agreed PR against DenisSergeevitch/whales2human:main, verify its actual head and conflict status, and request another review when correcting a maintainer review. Never merge upstream yourself.
 
+## Conflict-resistant submissions
+
+- Keep the plan, code, results and replay in the dedicated run directory while researching. Add only the required shared ledger entries at submission, after fetching current upstream main. Preserve each file's indexing and table conventions and use the actual PR number.
+- On a documentation conflict, begin with the complete current upstream document and add the PR's entry exactly once in the appropriate section. Compare against upstream for lost records and compare analysis files against the already reviewed head for byte-for-byte equality.
+- After updating the same topic branch, verify the exact PR head and GitHub's conflict status. Do not start a resync loop simply because main moved. Scientific verification, mergeability and an actual merge are different states.
+
 Examples: [#223](https://github.com/DenisSergeevitch/whales2human/pull/223) preserves the failed Pacific transfer in the finding while moving only the dated review. [#323](https://github.com/DenisSergeevitch/whales2human/pull/323) preserves earlier reviews and the "One more mark" replay alongside new evidence. Meeting the checklist helps review; it does not guarantee acceptance.
