@@ -22,3 +22,11 @@ Denis confirmed that the dated review was correctly moved, the README still cont
 [GitHub records #323 as merged](https://github.com/DenisSergeevitch/whales2human/pull/323) at 01:38:21 UTC, from head `fbfdc0171104033c53e7f603b3cb153d60e4a6a8`. The maintainer had independently reproduced the results; the later review steps concerned preserving upstream records. Log acceptance only after the actual merged state, not on review approval or a conflict-free snapshot. No further updates to this PR are needed.
 
 In [his final approval](https://github.com/DenisSergeevitch/whales2human/pull/323#pullrequestreview-6451578928), the maintainer independently replayed the pinned analysis again. He reconciled four newly conflicting shared documents himself by preserving both sets of records. The approval explicitly reports separate scanner checks on the reviewed and merged trees. One example of maintainer-side resolution is not standing permission to leave conflicts unresolved or to presume review acceptance.
+
+## 2026-12-22 · PR #444 · accepted
+
+[Maintainer review](https://github.com/DenisSergeevitch/whales2human/pull/444#pullrequestreview-6453086980) independently reproduced the primary sonar-prefix result and preserved the entries from both sides. The optional held-date click-three counts differed by one in each group under exact tie handling (750 and 32 instead of 751 and 33). The maintainer marked this nonblocking; do not change already merged results in response to that note alone. The full five-click result applies only to the stricter tested rule.
+
+## 2026-12-22 · PR #223 · stable replay documentation
+
+[Maintainer note](https://github.com/DenisSergeevitch/whales2human/pull/223#issuecomment-7936996327): main's `closing.py` had changed and the replay deliberately rejected that version. Updated the existing PR to read the original revision with `git show`. Verified its checksum; unchanged scripts and results.

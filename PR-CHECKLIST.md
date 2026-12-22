@@ -34,3 +34,8 @@ If main advances after numbering, keep both histories and preserve any later sci
 ### Group evidence, not different review tracks
 
 Use one PR for all reproducible evidence that answers the **same question**, including negative or contradictory evidence. Already-open PRs about different questions retain their original number, branch, review history and exact analysis. Cross-link truly related tracks rather than replacing them with an umbrella PR or re-submitting merged work. Prioritize a technical reviewer request on verified science over unreviewed additions. When a source ID already exists for the same release, reuse its canonical heading and add only a use-log row instead of a second source entry.
+
+## Pin version-checked replay inputs
+
+- If a replay checks the checksum of a shared upstream script, extract that script from its full Git commit ID in the documented commands. Do not point to the moving working-tree path. Verify the bytes at the pinned revision before pushing.
+- When the matching rule breaks ties by workbook order, compare exact integer distances where possible. Test tied references explicitly rather than relying on floating-point comparisons.
