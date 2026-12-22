@@ -16,3 +16,7 @@ Denis confirmed that the dated review was correctly moved, the README still cont
 ## 2026-12-21: follow-up review on #323
 
 [Denis reproduced the science](https://github.com/DenisSergeevitch/whales2human/pull/323#pullrequestreview-6433663309); only conflicts in the three shared documents remained. We took current upstream verbatim in all three, appended our entry once, and verified the analysis and report were byte-identical to the reviewed revision. [The follow-up](https://github.com/DenisSergeevitch/whales2human/pull/323#issuecomment-7898384003) records that check. GitHub reported mergeable after the fix; no merge was claimed.
+
+## 2026-12-22: #323 merged
+
+[GitHub records #323 as merged](https://github.com/DenisSergeevitch/whales2human/pull/323) at 01:38:21 UTC, from head `fbfdc0171104033c53e7f603b3cb153d60e4a6a8`. The maintainer had independently reproduced the results; the later review steps concerned preserving upstream records. Log acceptance only after the actual merged state, not on review approval or a conflict-free snapshot. No further updates to this PR are needed.
