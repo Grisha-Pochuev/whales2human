@@ -20,3 +20,5 @@ Denis confirmed that the dated review was correctly moved, the README still cont
 ## 2026-12-22: #323 merged
 
 [GitHub records #323 as merged](https://github.com/DenisSergeevitch/whales2human/pull/323) at 01:38:21 UTC, from head `fbfdc0171104033c53e7f603b3cb153d60e4a6a8`. The maintainer had independently reproduced the results; the later review steps concerned preserving upstream records. Log acceptance only after the actual merged state, not on review approval or a conflict-free snapshot. No further updates to this PR are needed.
+
+In [his final approval](https://github.com/DenisSergeevitch/whales2human/pull/323#pullrequestreview-6451578928), the maintainer independently replayed the pinned analysis again. He reconciled four newly conflicting shared documents himself by preserving both sets of records. The approval explicitly reports separate scanner checks on the reviewed and merged trees. One example of maintainer-side resolution is not standing permission to leave conflicts unresolved or to presume review acceptance.
