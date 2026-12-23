@@ -81,6 +81,17 @@ jobs:
               anchor = "refs/heads/pinned-upstream"
               require(git("merge-base", "--is-ancestor", base, anchor, check=False).returncode == 0,
                       "Base is not in canonical upstream main")
+              # An incremental package may depend on the exact current, owner-owned
+              # research branch. Fetch only that ref; never trust an arbitrary prerequisite.
+              before = git("ls-remote", "--refs", DEST, ref, auth=True).stdout.decode().split()
+              if before:
+                  require(len(before) == 2 and before[1] == ref and digest.fullmatch(before[0]),
+                          "Unexpected initial remote ref")
+                  git("fetch", "--no-tags", DEST, ref, auth=True)
+                  require(git("rev-parse", "FETCH_HEAD").stdout.decode().strip() == before[0],
+                          "Initial research branch moved; retry from a fresh base")
+                  require(git("merge-base", "--is-ancestor", base, before[0], check=False).returncode == 0,
+                          "Existing research branch does not contain verified base")
               git("bundle", "verify", str(bundle))
               require(git("bundle", "list-heads", str(bundle)).stdout.decode().splitlines() == [head + " " + ref],
                       "Bundle contains unexpected heads")
