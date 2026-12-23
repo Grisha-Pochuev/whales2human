@@ -39,3 +39,8 @@ Use one PR for all reproducible evidence that answers the **same question**, inc
 
 - If a replay checks the checksum of a shared upstream script, extract that script from its full Git commit ID in the documented commands. Do not point to the moving working-tree path. Verify the bytes at the pinned revision before pushing.
 - When the matching rule breaks ties by workbook order, compare exact integer distances where possible. Test tied references explicitly rather than relying on floating-point comparisons.
+
+## Before submitting measurements
+
+- Test that an independent reviewer can get each decisive input from the publisher or authorized archive. Record the stable link, version, checksum and usage terms. A byte-matching third-party copy is not a substitute for a legitimate review source. Do not repost recordings or figures to remove a blocker.
+- Distinguish three checks: arithmetic from our exported numbers, independent reproduction from the original inputs, and replication on new observations. Mark each separately. If original access is unverified, submit a proposal with the exploratory result, test and evidence that would change it; do not present it as a verified finding or raise the progress bar.

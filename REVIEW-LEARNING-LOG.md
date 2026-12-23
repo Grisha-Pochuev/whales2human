@@ -30,3 +30,7 @@ In [his final approval](https://github.com/DenisSergeevitch/whales2human/pull/32
 ## 2026-12-22 · PR #223 · stable replay documentation
 
 [Maintainer note](https://github.com/DenisSergeevitch/whales2human/pull/223#issuecomment-7936996327): main's `closing.py` had changed and the replay deliberately rejected that version. Updated the existing PR to read the original revision with `git show`. Verified its checksum; unchanged scripts and results.
+
+## 2026-12-23: Watkins input access and independent verification
+
+In [#1311](https://github.com/DenisSergeevitch/whales2human/pull/1311#pullrequestreview-6471742927), the maintainer reproduced 27 comparison values from our 57 summary rows. This does not independently verify timing measured from audio. The archive mirror was not acceptable as a review input, and a working official copy of 7200900F was not verified. Recast the result as a proposal for an independent recording-and-chart remeasurement, with numeric outputs retained and no raw media uploaded. A proposal or an arithmetic check is not an acceptance or merge.
