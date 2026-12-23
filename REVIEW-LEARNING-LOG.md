@@ -34,3 +34,7 @@ In [his final approval](https://github.com/DenisSergeevitch/whales2human/pull/32
 ## 2026-12-23: Watkins input access and independent verification
 
 In [#1311](https://github.com/DenisSergeevitch/whales2human/pull/1311#pullrequestreview-6471742927), the maintainer reproduced 27 comparison values from our 57 summary rows. This does not independently verify timing measured from audio. The archive mirror was not acceptable as a review input, and a working official copy of 7200900F was not verified. Recast the result as a proposal for an independent recording-and-chart remeasurement, with numeric outputs retained and no raw media uploaded. A proposal or an arithmetic check is not an acceptance or merge.
+
+## 2026-12-23: #1311 merged as an open proposal
+
+[The final owner review](https://github.com/DenisSergeevitch/whales2human/pull/1311#pullrequestreview-6472078516) accepted the narrowed wording and reviewed the same plan, code, and numbers. [GitHub records the merge](https://github.com/DenisSergeevitch/whales2human/pull/1311) at 02:16:42 UTC. The arithmetic replay included 27 comparisons and six abstentions; the audio measurements remain exploratory. If a source cannot be independently checked, state that limitation both in the run report and on the result page, put blinded remeasurement using an authorized original first, and do not register a discovery. The maintainer preserved both sides of the shared-file conflicts at merge; still check conflicts before submitting future work.
