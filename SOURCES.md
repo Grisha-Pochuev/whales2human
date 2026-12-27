@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-27 | @Grisha-Pochuev · bibliography branch | [Threat and ordinary communication map](experiments/communication-context-literature/README.md) | T26-01–T26-33, published primary observations and comparisons; records and settings distinguished, no source files or unpublished results. |
 | 2026-12-27 | @Grisha-Pochuev · bibliography branch | [Meow literature map](experiments/meow-literature/README.md) | M26-01–M26-25, original source credits and locators, direct and comparative records distinguished; literature only, no source material or unpublished result. |
 | 2026-12-27 | @Grisha-Pochuev · bibliography branch | [2+6 literature map](experiments/2plus6-literature/README.md) | B26-01–B26-15, stable identifiers and original primary links in the map; documentary summary only, no source data or new claim. |
 | 2026-12-20 | @DenisSergeevitch · launch | [W01](discoveries/closing.md), [F03](theories/failed/one-click-left.md) | [S01](#s01-dominica-dialogues)–[S05](#s05-birth-encounter) · Inter-click intervals for the ending rules |
