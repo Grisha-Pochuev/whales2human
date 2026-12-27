@@ -8,6 +8,7 @@ This is the ledger for the work published here. The original researchers collect
 
 | Date | Owner and PR | Work | Sources and use |
 | --- | --- | --- | --- |
+| 2026-12-27 | @Grisha-Pochuev · bibliography branch | [2+6 literature map](experiments/2plus6-literature/README.md) | B26-01–B26-15, stable identifiers and original primary links in the map; documentary summary only, no source data or new claim. |
 | 2026-12-20 | @DenisSergeevitch · launch | [W01](discoveries/closing.md), [F03](theories/failed/one-click-left.md) | [S01](#s01-dominica-dialogues)–[S05](#s05-birth-encounter) · Inter-click intervals for the ending rules |
 | 2026-12-20 | @DenisSergeevitch · launch | [W02](discoveries/dive.md), [F02](theories/failed/descent-command.md) | [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture) · Roles, onset times, depth and pitch |
 | 2026-12-20 | @DenisSergeevitch · launch | [F04](theories/failed/dive-state.md) | [S01](#s01-dominica-dialogues), [S06](#s06-depth-and-posture) · Archived development and holdout comparison of coda type with dive state |
@@ -211,6 +212,10 @@ attachment times for 199a, b and c in Table 1, the description
 of focal click detection and the visual observation limits. No
 separate open article license assumed. Only derived summaries
 and original timing and forecast code are included.
+
+## B26 — Eight-click 2+6 literature map
+
+[Source register B26-01–B26-15](experiments/2plus6-literature/README.md) preserves original researchers, years, URLs/DOIs, relevant page/table locators, scope and reuse conditions. No records or waveforms were redistributed. Bibliography branch only, not a merged PR or a new biological discovery.
 
 ## Adding credit
 
